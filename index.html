@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest — Book Catalogue</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#" aria-label="BookNest home">BookNest</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__link nav__link--active" href="#catalogue">Catalogue</a>
+        <a class="nav__link" href="#about">About</a>
+      </nav>
+      <button class="cart-button" id="cartButton" type="button" aria-label="Open selected books">
+        Selected <span class="cart-button__count" id="selectedCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero__content">
+        <p class="eyebrow">ONLINE BOOK CATALOGUE</p>
+        <h1>Find your next<br><span>great read.</span></h1>
+        <p class="hero__text">Explore a curated collection of fiction, science, history and personal development books.</p>
+        <a class="button button--primary" href="#catalogue">Browse books</a>
+      </div>
+    </section>
+
+    <section class="catalogue container" id="catalogue">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">COLLECTION</p>
+          <h2>Book catalogue</h2>
+        </div>
+        <label class="search">
+          <span class="sr-only">Search books</span>
+          <input id="searchInput" type="search" placeholder="Search by title or author">
+        </label>
+      </div>
+
+      <div class="filters" role="group" aria-label="Book filters">
+        <button class="filter filter--active" data-filter="all" type="button">All books</button>
+        <button class="filter" data-filter="fiction" type="button">Fiction</button>
+        <button class="filter" data-filter="science" type="button">Science</button>
+        <button class="filter" data-filter="history" type="button">History</button>
+        <button class="filter" data-filter="development" type="button">Development</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <article class="book-card" data-category="fiction" data-title="The Midnight Library" data-author="Matt Haig">
+          <div class="book-cover book-cover--midnight"><span>THE<br>MIDNIGHT<br>LIBRARY</span></div>
+          <div class="book-card__body">
+            <span class="tag">Fiction</span>
+            <h3>The Midnight Library</h3>
+            <p class="author">Matt Haig</p>
+            <div class="book-card__footer"><strong>$14.90</strong><button class="select-button" type="button">Select</button></div>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="science" data-title="A Brief History of Time" data-author="Stephen Hawking">
+          <div class="book-cover book-cover--time"><span>A BRIEF<br>HISTORY<br>OF TIME</span></div>
+          <div class="book-card__body">
+            <span class="tag">Science</span>
+            <h3>A Brief History of Time</h3>
+            <p class="author">Stephen Hawking</p>
+            <div class="book-card__footer"><strong>$18.50</strong><button class="select-button" type="button">Select</button></div>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="history" data-title="Sapiens" data-author="Yuval Noah Harari">
+          <div class="book-cover book-cover--sapiens"><span>SAPIENS</span><small>A BRIEF HISTORY<br>OF HUMANKIND</small></div>
+          <div class="book-card__body">
+            <span class="tag">History</span>
+            <h3>Sapiens</h3>
+            <p class="author">Yuval Noah Harari</p>
+            <div class="book-card__footer"><strong>$21.00</strong><button class="select-button" type="button">Select</button></div>
+          </div>
+        </article>
+
+        <article class="book-card" data-category="development" data-title="Atomic Habits" data-author="James Clear">
+          <div class="book-cover book-cover--habits"><span>ATOMIC<br>HABITS</span><small>JAMES CLEAR</small></div>
+          <div class="book-card__body">
+            <span class="tag">Development</span>
+            <h3>Atomic Habits</h3>
+            <p class="author">James Clear</p>
+            <div class="book-card__footer"><strong>$16.75</strong><button class="select-button" type="button">Select</button></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>No books match your search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© 2026 BookNest · Educational catalogue project</p></div>
+  </footer>
+
+  <div class="modal" id="cartModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <section class="modal__content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close aria-label="Close">×</button>
+      <p class="eyebrow">YOUR SELECTION</p>
+      <h2 id="modalTitle">Selected books</h2>
+      <ul class="selected-list" id="selectedList"></ul>
+      <p class="selected-total" id="selectedTotal">Total: $0.00</p>
+      <button class="button button--primary" id="clearButton" type="button">Clear selection</button>
+    </section>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
